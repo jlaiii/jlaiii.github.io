@@ -235,7 +235,7 @@
     .ai-icon svg { width: 18px; height: 18px; }
     .ai-card h3 { font-size: 0.98rem; font-weight: 600; color: var(--text); margin-bottom: 8px; letter-spacing: -0.01em; }
     .ai-card p { font-size: 0.85rem; color: var(--text-2); line-height: 1.6; }
-    .ai-flow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .ai-flow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 44px; }
     .ai-flow span { font-size: 0.78rem; font-weight: 600; color: var(--text-2); background: var(--surface); border: 1px solid var(--border); padding: 7px 14px; border-radius: 999px; }
     .ai-flow span b { color: var(--accent-2); font-weight: 700; margin-right: 6px; font-variant-numeric: tabular-nums; }
     .ai-note { margin-top: 22px; font-size: 0.88rem; color: var(--text-3); }
@@ -286,6 +286,55 @@
     @keyframes flowStepIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
     @keyframes flowTravelX { 0% { left: 6%; } 100% { left: 94%; } }
     @keyframes flowTravelY { 0% { top: 6%; } 100% { top: 94%; } }
+
+    /* Agent dispatch showcase */
+    .dispatch { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 26px; align-items: stretch; margin-top: 40px; padding: 28px; border: 1px solid var(--border); border-radius: 18px; background: linear-gradient(150deg, rgba(59,130,246,0.07), transparent 55%), var(--bg-2); }
+    .dispatch-tag { display: inline-block; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-2); background: var(--accent-faint); border: 1px solid rgba(59,130,246,0.22); border-radius: 6px; padding: 4px 10px; margin-bottom: 14px; }
+    .dispatch h3 { font-size: clamp(1.3rem, 2.4vw, 1.55rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 10px; }
+    .dispatch-copy > p { font-size: 0.88rem; color: var(--text-2); line-height: 1.65; margin-bottom: 20px; }
+    .dx-steps { display: flex; flex-direction: column; }
+    .dx-step { position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding-bottom: 16px; }
+    .dx-step:last-child { padding-bottom: 0; }
+    .dx-rail { position: relative; display: flex; justify-content: center; }
+    .dx-rail::before { content: ''; position: absolute; top: 26px; bottom: -16px; width: 1px; background: repeating-linear-gradient(180deg, rgba(96,165,250,0.4) 0 4px, transparent 4px 8px); }
+    .dx-step:last-child .dx-rail::before { display: none; }
+    .dx-num { position: relative; z-index: 1; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.58rem; font-weight: 700; color: var(--accent-2); background: var(--bg-3); border: 1px solid rgba(96,165,250,0.3); font-variant-numeric: tabular-nums; transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
+    .dx-step.on .dx-num { color: #fff; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px rgba(59,130,246,0.18), 0 0 18px var(--accent-glow); }
+    .dx-body b { display: block; font-size: 0.86rem; font-weight: 600; color: var(--text); letter-spacing: -0.005em; line-height: 1.3; transition: color 0.3s ease; }
+    .dx-body em { display: block; font-style: normal; font-size: 0.76rem; color: var(--text-3); line-height: 1.5; }
+    .dx-step.on .dx-body b { color: var(--accent-2); }
+    .dx-console { background: #080b10; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+    .dx-console-head { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.02); }
+    .dx-cdot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.14); flex: 0 0 8px; }
+    .dx-cdot.live { background: #3fb950; box-shadow: 0 0 8px rgba(63,185,80,0.5); animation: availPulse 2s ease-in-out infinite; }
+    .dx-console-title { margin-left: 4px; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); }
+    .dx-console-body { flex: 1; padding: 14px 16px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 0.72rem; line-height: 1.5; display: flex; flex-direction: column; gap: 7px; min-height: 236px; }
+    .dx-line { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 10px; align-items: baseline; opacity: 0; transform: translateY(5px); transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16,1,0.3,1); }
+    .dx-line.on { opacity: 1; transform: none; }
+    .dx-k { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); text-align: right; }
+    .dx-v { color: var(--text-2); overflow-wrap: anywhere; }
+    .dx-line[data-kind="report"] .dx-k, .dx-line[data-kind="dispatch"] .dx-k { color: var(--accent-2); }
+    .dx-line[data-kind="fix"] .dx-k, .dx-line[data-kind="verify"] .dx-k { color: #3fb950; }
+    .dx-line[data-kind="fix"] .dx-v, .dx-line[data-kind="verify"] .dx-v { color: var(--text); }
+
+    /* Automation systems */
+    .auto-systems { margin-top: 44px; }
+    .auto-systems-head { margin-bottom: 16px; }
+    .auto-systems-head h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin-bottom: 6px; }
+    .auto-systems-sub { font-size: 0.85rem; color: var(--text-3); max-width: 660px; line-height: 1.6; }
+    .auto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; margin-top: 22px; }
+    .auto-card { position: relative; background: var(--bg-2); border: 1px solid var(--border); border-radius: 16px; padding: 22px; transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.16,1,0.3,1); overflow: hidden; }
+    .auto-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+    .auto-card h4 { font-size: 0.95rem; font-weight: 600; color: var(--text); letter-spacing: -0.01em; margin-bottom: 6px; }
+    .auto-card > p { font-size: 0.82rem; color: var(--text-2); line-height: 1.6; margin-bottom: 16px; }
+    .auto-flow { position: relative; display: flex; flex-direction: column; gap: 6px; padding-left: 20px; }
+    .auto-flow::before { content: ''; position: absolute; left: 5px; top: 10px; bottom: 10px; width: 1px; background: repeating-linear-gradient(180deg, rgba(96,165,250,0.35) 0 4px, transparent 4px 8px); }
+    .auto-flow::after { content: ''; position: absolute; left: 2px; top: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 10px var(--accent-glow); animation: autoDot 3.6s linear infinite; animation-delay: var(--fd, 0s); }
+    @keyframes autoDot { 0% { top: 8px; opacity: 0; } 8% { opacity: 1; } 90% { opacity: 1; } 100% { top: calc(100% - 12px); opacity: 0; } }
+    .afl-row { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 0.74rem; line-height: 1.45; }
+    .afl-row::before { content: ''; position: absolute; left: -18px; top: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--bg); border: 1px solid rgba(96,165,250,0.55); }
+    .afl-row b { font-weight: 600; color: var(--text); }
+    .afl-row span { color: var(--text-3); }
 
     /* Education */
     .edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
@@ -414,6 +463,8 @@
       .flow-connector::before { left: 50%; top: 0; bottom: 0; right: auto; width: 2px; height: auto; transform: translateX(-50%); background: repeating-linear-gradient(180deg, var(--border-hover) 0 5px, transparent 5px 10px); }
       .flow-connector::after { left: 50%; top: 6%; transform: translate(-50%,-50%); }
       .team-item.open .flow-connector::after { animation: flowTravelY 1.7s linear infinite; }
+      .dispatch { grid-template-columns: 1fr; padding: 22px; gap: 20px; }
+      .dx-console-body { min-height: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
@@ -423,6 +474,10 @@
       .team-item.open .flow-step { animation: none; }
       .team-item.open .flow-connector::after { animation: none; }
       .agent-dot { animation: none; }
+      .auto-flow::after { animation: none; display: none; }
+      .dx-line { transition: none; }
+      .dx-num { transition: none; }
+      .dx-cdot.live { animation: none; }
       .intro { display: none !important; }
       html.intro-pending .hero .avatar,
       html.intro-pending .hero-content > *,
@@ -667,7 +722,7 @@
       <h2>AI &amp; Automation</h2>
     </div>
     <p class="ai-intro reveal">
-      AI agents are how I work now. I run Hermes Agent on cloud VPS servers, talk to it from my phone, and connect it to my own computers — so one person can plan, build, test, and ship work that used to take a team. I also set agents up for other people and show them how to brief one and review what it produces.
+      AI agents are how I work now. The old way is gone — when a PC has a problem, I don't drive out or walk someone through it; I send an agent. It connects to the machine, finds what's wrong, fixes it and reports back to my phone. I run Hermes Agent on cloud VPS servers, bridge it to Windows and Linux machines, and use written plans with parallel subagents to build, verify and ship real applications.
     </p>
     <div class="ai-grid">
       <div class="ai-card reveal">
@@ -696,11 +751,133 @@
         <p>I install, configure, and hand off agent setups for other people, with a short briefing on how to scope work, talk to the agent, and check its output.</p>
       </div>
       <div class="ai-card reveal">
+        <div class="ai-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
+        <h3>Send an agent to fix it</h3>
+        <p>A PC issue becomes a message: an agent links to that machine, shows what is wrong, runs the fix — clean-up, processes, updates, power — and sends the result back to my phone.</p>
+      </div>
+      <div class="ai-card reveal">
+        <div class="ai-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <h3>Self-healing by default</h3>
+        <p>Watchdogs restart a stuck agent, roll back an update that keeps crashing, and escalate repeat faults to an agent that reproduces the problem, fixes it and closes the incident.</p>
+      </div>
+      <div class="ai-card reveal">
         <div class="ai-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
         <h3>Full-stack delivery</h3>
         <p>Idea to deployed app: static sites, APIs, databases, Docker, auth, and the automation that keeps them running. I build it, verify it, and manage it.</p>
       </div>
     </div>
+
+    <div class="dispatch reveal">
+      <div class="dispatch-copy">
+        <span class="dispatch-tag">Agent dispatch</span>
+        <h3>The old way is gone. I send an agent.</h3>
+        <p>When a PC starts acting up, I don't drive out or walk anyone through a fix. I send the issue to my agent: it reaches that machine, checks what changed, runs the repair and sends back the log — what it ran, what it fixed, what's left.</p>
+        <div class="dx-steps">
+          <div class="dx-step" data-dx="0">
+            <div class="dx-rail"><span class="dx-num">01</span></div>
+            <div class="dx-body"><b>Report</b><em>Issue comes in on Telegram from my phone.</em></div>
+          </div>
+          <div class="dx-step" data-dx="1">
+            <div class="dx-rail"><span class="dx-num">02</span></div>
+            <div class="dx-body"><b>Dispatch</b><em>Agent on the VPS picks it up and links to the PC.</em></div>
+          </div>
+          <div class="dx-step" data-dx="2">
+            <div class="dx-rail"><span class="dx-num">03</span></div>
+            <div class="dx-body"><b>Diagnose &amp; repair</b><em>Checks disk, processes, services, updates and power — then fixes it, asking before anything risky.</em></div>
+          </div>
+          <div class="dx-step" data-dx="3">
+            <div class="dx-rail"><span class="dx-num">04</span></div>
+            <div class="dx-body"><b>Report back</b><em>Commands run, what changed and the result land in the chat.</em></div>
+          </div>
+        </div>
+      </div>
+      <div class="dx-console" id="dxConsole" aria-label="Example agent run">
+        <div class="dx-console-head">
+          <span class="dx-cdot"></span><span class="dx-cdot"></span><span class="dx-cdot live"></span>
+          <span class="dx-console-title">Example agent run</span>
+        </div>
+        <div class="dx-console-body">
+          <div class="dx-line" data-kind="report" data-step="0"><span class="dx-k">report</span><span class="dx-v">PC is slow and files won't open</span></div>
+          <div class="dx-line" data-kind="dispatch" data-step="1"><span class="dx-k">dispatch</span><span class="dx-v">agent links to windows-pc</span></div>
+          <div class="dx-line" data-kind="check" data-step="2"><span class="dx-k">check</span><span class="dx-v">disk · free space low</span></div>
+          <div class="dx-line" data-kind="check" data-step="2"><span class="dx-k">check</span><span class="dx-v">temp folders · large</span></div>
+          <div class="dx-line" data-kind="fix" data-step="2"><span class="dx-k">fix</span><span class="dx-v">clear temp folders</span></div>
+          <div class="dx-line" data-kind="check" data-step="2"><span class="dx-k">check</span><span class="dx-v">processes running · disk reclaimed</span></div>
+          <div class="dx-line" data-kind="verify" data-step="2"><span class="dx-k">verify</span><span class="dx-v">apps open · space normal</span></div>
+          <div class="dx-line" data-kind="report" data-step="3"><span class="dx-k">report</span><span class="dx-v">sent to chat: what ran and what changed</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auto-systems reveal">
+      <div class="auto-systems-head">
+        <h3>Automation that runs itself</h3>
+        <p class="auto-systems-sub">The agent system is not a chat window. It is layers that check, act and report without me in the loop, and escalate to an agent only when they should.</p>
+      </div>
+      <div class="auto-grid">
+        <div class="auto-card reveal">
+          <h4>Always-on monitors</h4>
+          <p>Scheduled checks are plain scripts that cost nothing. A gate only lets the AI wake when something actually changed — so it fixes real faults instead of chatting.</p>
+          <div class="auto-flow" style="--fd:0s">
+            <div class="afl-row"><b>Cron tick</b><span>script checks · zero tokens</span></div>
+            <div class="afl-row"><b>Gate</b><span>silent unless something changed</span></div>
+            <div class="afl-row"><b>Agent wakes</b><span>reads the brief, acts, proves</span></div>
+            <div class="afl-row"><b>Close</b><span>report only when it matters</span></div>
+          </div>
+        </div>
+        <div class="auto-card reveal">
+          <h4>Self-healing PC agent</h4>
+          <p>A watchdog on the PC catches a stuck or crashed agent within minutes, rolls back an update that keeps failing, and escalates repeat faults with the evidence attached.</p>
+          <div class="auto-flow" style="--fd:.7s">
+            <div class="afl-row"><b>Watchdog</b><span>every 2 minutes, per-user</span></div>
+            <div class="afl-row"><b>Healthy?</b><span>is the heartbeat moving</span></div>
+            <div class="afl-row"><b>Repair</b><span>restart, or roll back</span></div>
+            <div class="afl-row"><b>Escalate</b><span>AI round with frozen evidence</span></div>
+          </div>
+        </div>
+        <div class="auto-card reveal">
+          <h4>Agent-to-agent links</h4>
+          <p>My VPS agent can ask the Hermes agent on the Windows PC — or the Pi coding agent — to do real work in that machine's files, shell and browser, and get the result back.</p>
+          <div class="auto-flow" style="--fd:1.2s">
+            <div class="afl-row"><b>VPS agent</b><span>one clear brief</span></div>
+            <div class="afl-row"><b>Desk link</b><span>Hermes turn on the PC</span></div>
+            <div class="afl-row"><b>Pi link</b><span>coding agent on the same PC</span></div>
+            <div class="afl-row"><b>Reply</b><span>result back to the VPS</span></div>
+          </div>
+        </div>
+        <div class="auto-card reveal">
+          <h4>Subagent build teams</h4>
+          <p>A written plan splits work into separate tracks. Parallel subagents build them, a review pass compares the diff to the plan, and the running app is verified before it ships.</p>
+          <div class="auto-flow" style="--fd:.35s">
+            <div class="afl-row"><b>Written plan</b><span>files, steps, checks</span></div>
+            <div class="afl-row"><b>Parallel lanes</b><span>backend · frontend · tests</span></div>
+            <div class="afl-row"><b>Review</b><span>diff checked against the plan</span></div>
+            <div class="afl-row"><b>Verify</b><span>run the app, then ship</span></div>
+          </div>
+        </div>
+        <div class="auto-card reveal">
+          <h4>Backups that prove themselves</h4>
+          <p>A backup counts only when a restore works. Checks compare the copy to live data by path and size, and reconcile records to files — not just a green job status.</p>
+          <div class="auto-flow" style="--fd:1.6s">
+            <div class="afl-row"><b>Snapshot</b><span>database and files</span></div>
+            <div class="afl-row"><b>Compare</b><span>path and size, not counts</span></div>
+            <div class="afl-row"><b>Test restore</b><span>into a throwaway target</span></div>
+            <div class="afl-row"><b>Verdict</b><span>protected · missing · out of scope</span></div>
+          </div>
+        </div>
+        <div class="auto-card reveal">
+          <h4>Security sweep</h4>
+          <p>Scheduled sweeps review what is exposed and who can reach the box. Drift from the expected baseline gets flagged with the fix — quiet when nothing moved.</p>
+          <div class="auto-flow" style="--fd:1s">
+            <div class="afl-row"><b>Baseline</b><span>ports, services, access</span></div>
+            <div class="afl-row"><b>Sweep</b><span>compare against expected</span></div>
+            <div class="afl-row"><b>Drift</b><span>flag with evidence</span></div>
+            <div class="afl-row"><b>Fix</b><span>tighten, then re-verify</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="ai-flow reveal">
       <span><b>01</b>Brief</span>
       <span><b>02</b>Plan</span>
@@ -1771,6 +1948,74 @@
     }
     if (window.__introDone) startTyping();
     else window.addEventListener('intro:done', startTyping, { once: true });
+  })();
+
+  // ================================
+  // Agent dispatch console (looping example run)
+  // ================================
+  (function() {
+    const consoleEl = document.getElementById('dxConsole');
+    if (!consoleEl) return;
+    const lines = Array.from(consoleEl.querySelectorAll('.dx-line'));
+    const steps = Array.from(document.querySelectorAll('.dx-step'));
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !lines.length) {
+      lines.forEach(l => l.classList.add('on'));
+      return;
+    }
+    let timer = null;
+    let running = false;
+    let visible = false;
+    function setStep(i) {
+      steps.forEach(s => s.classList.toggle('on', Number(s.dataset.dx) === i));
+    }
+    function stop() {
+      clearTimeout(timer);
+      timer = null;
+      running = false;
+    }
+    function run() {
+      if (running || !visible) return;
+      running = true;
+      lines.forEach(l => l.classList.remove('on'));
+      setStep(-1);
+      let i = 0;
+      function next() {
+        if (!visible) { running = false; return; }
+        if (i >= lines.length) {
+          timer = setTimeout(function() {
+            lines.forEach(l => l.classList.remove('on'));
+            setStep(-1);
+            i = 0;
+            timer = setTimeout(next, 500);
+          }, 2800);
+          return;
+        }
+        const line = lines[i];
+        line.classList.add('on');
+        setStep(Number(line.dataset.step));
+        i++;
+        timer = setTimeout(next, 700);
+      }
+      timer = setTimeout(next, 300);
+    }
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            visible = true;
+            run();
+          } else {
+            visible = false;
+            stop();
+          }
+        });
+      }, { threshold: 0.25 });
+      io.observe(consoleEl);
+    } else {
+      visible = true;
+      run();
+    }
   })();
 
   // ================================
