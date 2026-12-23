@@ -231,6 +231,53 @@
     .ai-flow span b { color: var(--accent-2); font-weight: 700; margin-right: 6px; font-variant-numeric: tabular-nums; }
     .ai-note { margin-top: 22px; font-size: 0.88rem; color: var(--text-3); }
 
+    /* Agent teams explorer */
+    .agent-teams { margin-top: 40px; }
+    .agent-teams-head { margin-bottom: 16px; }
+    .agent-teams-head h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin-bottom: 6px; }
+    .agent-teams-sub { font-size: 0.85rem; color: var(--text-3); max-width: 640px; line-height: 1.6; }
+    .team-list { display: flex; flex-direction: column; gap: 10px; }
+    .team-item { border: 1px solid var(--border); border-radius: 14px; background: var(--bg-2); overflow: hidden; transition: border-color 0.3s ease, background 0.3s ease; }
+    .team-item:hover { border-color: var(--border-hover); }
+    .team-item.open { border-color: rgba(59,130,246,0.32); background: var(--bg-3); }
+    .team-toggle { width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; padding: 16px 18px; display: grid; gap: 4px 14px; align-items: center; grid-template-columns: auto auto 1fr auto; grid-template-areas: "num name meta chev"; }
+    .team-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 14px; }
+    .team-num { grid-area: num; font-size: 0.7rem; font-weight: 700; color: var(--accent-2); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+    .team-name { grid-area: name; font-size: 0.95rem; font-weight: 600; color: var(--text); letter-spacing: -0.01em; }
+    .team-meta { grid-area: meta; font-size: 0.75rem; color: var(--text-3); justify-self: start; }
+    .team-chevron { grid-area: chev; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; color: var(--text-3); transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), color 0.3s ease; }
+    .team-chevron svg { width: 16px; height: 16px; }
+    .team-item.open .team-chevron { transform: rotate(180deg); color: var(--accent-2); }
+    .team-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s cubic-bezier(0.16,1,0.3,1); }
+    .team-item.open .team-panel { grid-template-rows: 1fr; }
+    .team-panel-inner { overflow: hidden; min-height: 0; }
+    .team-panel-content { padding: 16px 18px 20px; border-top: 1px solid var(--border); }
+    .team-summary { font-size: 0.85rem; color: var(--text-2); line-height: 1.65; margin-bottom: 12px; max-width: 760px; }
+    .team-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .team-chip { font-size: 0.7rem; font-weight: 600; color: var(--text-2); background: var(--surface); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .team-chip b { color: var(--accent-2); margin-right: 3px; font-variant-numeric: tabular-nums; }
+    .flow { display: grid; grid-template-columns: 1fr 22px 1fr 22px 1.45fr 22px 1fr 22px 1fr; align-items: stretch; }
+    .flow-step { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 13px; min-width: 0; }
+    .flow-step-tag { display: block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 6px; }
+    .flow-step strong { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text); line-height: 1.35; margin-bottom: 4px; }
+    .flow-step p { font-size: 0.72rem; color: var(--text-3); line-height: 1.5; }
+    .flow-step.build { border-color: rgba(59,130,246,0.25); background: linear-gradient(160deg, rgba(59,130,246,0.07), transparent 65%), var(--bg); }
+    .agent-lanes { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+    .agent-lane { display: flex; gap: 8px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
+    .agent-dot { width: 7px; height: 7px; flex: 0 0 7px; margin-top: 4px; border-radius: 50%; background: var(--accent-2); animation: availPulse 1.8s ease-in-out infinite; }
+    .agent-lane:nth-child(2) .agent-dot { animation-delay: 0.3s; }
+    .agent-lane:nth-child(3) .agent-dot { animation-delay: 0.6s; background: #3fb950; }
+    .agent-lane b { display: block; font-size: 0.7rem; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .agent-lane .task { display: block; font-size: 0.67rem; color: var(--text-3); line-height: 1.4; }
+    .flow-connector { position: relative; }
+    .flow-connector::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; transform: translateY(-50%); background: repeating-linear-gradient(90deg, var(--border-hover) 0 5px, transparent 5px 10px); }
+    .flow-connector::after { content: ''; position: absolute; top: 50%; left: 6%; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 8px var(--accent-glow); transform: translate(-50%,-50%); opacity: 0; }
+    .team-item.open .flow-connector::after { opacity: 1; animation: flowTravelX 1.7s linear infinite; }
+    .team-item.open .flow-step { animation: flowStepIn 0.55s cubic-bezier(0.16,1,0.3,1) both; animation-delay: calc(var(--i, 0) * 0.12s + 0.05s); }
+    @keyframes flowStepIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes flowTravelX { 0% { left: 6%; } 100% { left: 94%; } }
+    @keyframes flowTravelY { 0% { top: 6%; } 100% { top: 94%; } }
+
     /* Education */
     .edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .edu-card { background: var(--bg-2); border: 1px solid var(--border); border-radius: 16px; padding: 28px; transition: all 0.2s ease; }
@@ -306,9 +353,23 @@
       section { padding: 60px 0; }
       .container { padding: 0 20px; }
     }
+    @media (max-width: 859px) {
+      .team-toggle { grid-template-columns: auto 1fr auto; grid-template-areas: "num name chev" "num meta chev"; }
+      .team-chevron { align-self: center; }
+      .flow { grid-template-columns: 1fr; }
+      .flow-connector { height: 24px; }
+      .flow-connector::before { left: 50%; top: 0; bottom: 0; right: auto; width: 2px; height: auto; transform: translateX(-50%); background: repeating-linear-gradient(180deg, var(--border-hover) 0 5px, transparent 5px 10px); }
+      .flow-connector::after { left: 50%; top: 6%; transform: translate(-50%,-50%); }
+      .team-item.open .flow-connector::after { animation: flowTravelY 1.7s linear infinite; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
       html { scroll-behavior: auto; }
+      .team-panel { transition: none; }
+      .team-chevron { transition: none; }
+      .team-item.open .flow-step { animation: none; }
+      .team-item.open .flow-connector::after { animation: none; }
+      .agent-dot { animation: none; }
     }
 
     /* Availability pulse */
@@ -525,6 +586,302 @@
       <span><b>04</b>Verify</span>
       <span><b>05</b>Ship &amp; operate</span>
     </div>
+
+    <div class="agent-teams reveal">
+      <div class="agent-teams-head">
+        <h3>Agent teams in motion</h3>
+        <p class="agent-teams-sub">Click a project to open its flow: one brief, a written plan, parallel subagent tracks, then a review pass before anything ships.</p>
+      </div>
+      <div class="team-list">
+
+        <div class="team-item open">
+          <button class="team-toggle" type="button" aria-expanded="true" aria-controls="team-panel-1">
+            <span class="team-num">01</span>
+            <span class="team-name">HaulersDesk</span>
+            <span class="team-meta">Live web app &middot; Logistics</span>
+            <span class="team-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="team-panel" id="team-panel-1">
+            <div class="team-panel-inner">
+              <div class="team-panel-content">
+                <p class="team-summary">A hauling operations app running in production. I wrote the plan, then ran the backend, frontend and QA work as parallel subagent tracks before checking the result myself.</p>
+                <div class="team-chips">
+                  <span class="team-chip"><b>1</b>lead</span>
+                  <span class="team-chip"><b>3</b>parallel builders</span>
+                  <span class="team-chip"><b>1</b>reviewer</span>
+                  <span class="team-chip"><b>1</b>ops</span>
+                </div>
+                <div class="flow">
+                  <div class="flow-step" style="--i:0">
+                    <span class="flow-step-tag">01 &middot; Brief</span>
+                    <strong>Scope in one thread</strong>
+                    <p>Board, load tracking and dispatch laid out in one brief from my phone.</p>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"></div>
+                  <div class="flow-step" style="--i:1">
+                    <span class="flow-step-tag">02 &middot; Plan</span>
+                    <strong>Written plan</strong>
+                    <p>Schema, endpoints, screens and a test list before any code.</p>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"></div>
+                  <div class="flow-step build" style="--i:2">
+                    <span class="flow-step-tag">03 &middot; Parallel build</span>
+                    <strong>Three subagents, one plan</strong>
+                    <div class="agent-lanes">
+                      <div class="agent-lane"><span class="agent-dot"></span><div><b>Backend subagent</b><span class="task">API and data models</span></div></div>
+                      <div class="agent-lane"><span class="agent-dot"></span><div><b>Frontend subagent</b><span class="task">Board and dispatch UI</span></div></div>
+                      <div class="agent-lane"><span class="agent-dot"></span><div><b>Test subagent</b><span class="task">Flows and edge cases</span></div></div>
+                    </div>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"></div>
+                  <div class="flow-step" style="--i:3">
+                    <span class="flow-step-tag">04 &middot; Verify</span>
+                    <strong>Check against the plan</strong>
+                    <p>Run the test list, review the diff, fix what fails.</p>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"></div>
+                  <div class="flow-step" style="--i:4">
+                    <span class="flow-step-tag">05 &middot; Ship</span>
+                    <strong>Deploy and operate</strong>
+                    <p>Live on the VPS; monitor and patch in the same loop.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="team-item">
+          <button class="team-toggle" type="button" aria-expanded="false" aria-controls="team-panel-2">
+            <span class="team-num">02</span>
+            <span class="team-name">jlaiii.com</span>
+            <span class="team-meta">Studio site &middot; Web</span>
+            <span class="team-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="team-panel" id="team-panel-2">
+            <div class="team-panel-inner">
+              <div class="team-panel-content">
+                <p class="team-summary">My web studio site. Design, build and copy moved as three parallel tracks while I kept the page structure and the mobile checks.</p>
+                <div class="team-chips">
+                  <span class="team-chip"><b>1</b>lead</span>
+                  <span class="team-chip"><b>3</b>parallel builders</span>
+                  <span class="team-chip"><b>1</b>reviewer</span>
+                  <span class="team-chip"><b>1</b>ops</span>
+                </div>
+                <div class="flow">
+                  <div class="flow-step" style="--i:0">
+                    <span class="flow-step-tag">01 &middot; Brief</span>
+                    <strong>Positioning first</strong>
+                    <p>Services, selected work and the contact path in plain terms.</p>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"></div>
+                  <div class="flow-step" style="--i:1">
+                    <span class="flow-step-tag">02 &middot; Plan</span>
+                    <strong>Section map</strong>
+                    <p>Section order, copy, CTA flow and a mobile-first checklist.</p>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"></div>
+                  <div class="flow-step build" style="--i:2">
+                    <span class="flow-step-tag">03 &middot; Parallel build</span>
+                    <strong>Three subagents, one plan</strong>
+                    <div class="agent-lanes">
+                      <div class="agent-lane"><span class="agent-dot"></span><div><b>Design subagent</b><span class="task">Layout and type scale</span></div></div>
+                      <div class="agent-lane"><span class="agent-dot"></span><div><b>Build subagent</b><span class="task">Responsive HTML, CSS, JS</span></div></div>
+                      <div class="agent-lane"><span class="agent-dot"></span><div><b>Content subagent</b><span class="task">Service copy and case notes</span></div></div>
+                    </div>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"></div>
+                  <div class="flow-step" style="--i:3">
+                    <span class="flow-step-tag">04 &middot; Verify</span>
+                    <strong>Phone-first checks</strong>
+                    <p>360 and 390px overflow checks, nav and contact flow.</p>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"></div>
+                  <div class="flow-step" style="--i:4">
+                    <span class="flow-step-tag">05 &middot; Ship</span>
+                    <strong>Deploy and update</strong>
+                    <p>Served from the VPS behind Caddy; updated as work ships.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="team-item">
+          <button class="team-toggle" type="button" aria-expanded="false" aria-controls="team-panel-3">
+            <span class="team-num">03</span>
+            <span class="team-name">MailDeck</span>
+            <span class="team-meta">Self-hosted tool &middot; Email</span>
+            <span class="team-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="team-panel" id="team-panel-3">
+            <div class="team-panel-inner">
+              <div class="team-panel-content">
+                <p class="team-summary">An email console on my VPS. Sync, interface and security review ran side by side, then I tested with real mail.</p>
+                <div class="team-chips">
+                  <span class="team-chip"><b>1</b>lead</span>
+                  <span class="team-chip"><b>3</b>parallel builders</span>
+                  <span class="team-chip"><b>1</b>reviewer</span>
+                  <span class="team-chip"><b>1</b>ops</span>
+                </div>
+                <div class="flow">
+                  <div class="flow-step" style="--i:0">
+                    <span class="flow-step-tag">01 &middot; Brief</span>
+                    <strong>Read and send, anywhere</strong>
+                    <p>One console for my own mailbox, usable from any device.</p>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"></div>
+                  <div class="flow-step" style="--i:1">
+                    <span class="flow-step-tag">02 &middot; Plan</span>
+                    <strong>Mail paths mapped</strong>
+                    <p>IMAP and SMTP flows, auth, storage and the inbox screens.</p>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"></div>
+                  <div class="flow-step build" style="--i:2">
+                    <span class="flow-step-tag">03 &middot; Parallel build</span>
+                    <strong>Three subagents, one plan</strong>
+                    <div class="agent-lanes">
+                      <div class="agent-lane"><span class="agent-dot"></span><div><b>Backend subagent</b><span class="task">Mail sync and API</span></div></div>
+                      <div class="agent-lane"><span class="agent-dot"></span><div><b>UI subagent</b><span class="task">Inbox and composer</span></div></div>
+                      <div class="agent-lane"><span class="agent-dot"></span><div><b>Security subagent</b><span class="task">Auth, secrets, permissions</span></div></div>
+                    </div>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"></div>
+                  <div class="flow-step" style="--i:3">
+                    <span class="flow-step-tag">04 &middot; Verify</span>
+                    <strong>Real test mail</strong>
+                    <p>Send and receive with a live account; check access rules.</p>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"></div>
+                  <div class="flow-step" style="--i:4">
+                    <span class="flow-step-tag">05 &middot; Ship</span>
+                    <strong>Service with a timer</strong>
+                    <p>Runs as a systemd service and timer on the VPS.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="team-item">
+          <button class="team-toggle" type="button" aria-expanded="false" aria-controls="team-panel-4">
+            <span class="team-num">04</span>
+            <span class="team-name">Zelle Ledger</span>
+            <span class="team-meta">Finance tracker &middot; Bot</span>
+            <span class="team-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="team-panel" id="team-panel-4">
+            <div class="team-panel-inner">
+              <div class="team-panel-content">
+                <p class="team-summary">A ledger that stays in sync with the bank feed and answers on Telegram. Sync, UI and bot work went out in parallel.</p>
+                <div class="team-chips">
+                  <span class="team-chip"><b>1</b>lead</span>
+                  <span class="team-chip"><b>3</b>parallel builders</span>
+                  <span class="team-chip"><b>1</b>reviewer</span>
+                  <span class="team-chip"><b>1</b>ops</span>
+                </div>
+                <div class="flow">
+                  <div class="flow-step" style="--i:0">
+                    <span class="flow-step-tag">01 &middot; Brief</span>
+                    <strong>One place to reconcile</strong>
+                    <p>Track incoming payments and match them against the bank feed.</p>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"></div>
+                  <div class="flow-step" style="--i:1">
+                    <span class="flow-step-tag">02 &middot; Plan</span>
+                    <strong>Schema and commands</strong>
+                    <p>Bank link flow, ledger schema, bot commands and admin auth.</p>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"></div>
+                  <div class="flow-step build" style="--i:2">
+                    <span class="flow-step-tag">03 &middot; Parallel build</span>
+                    <strong>Three subagents, one plan</strong>
+                    <div class="agent-lanes">
+                      <div class="agent-lane"><span class="agent-dot"></span><div><b>Sync subagent</b><span class="task">Bank transactions import</span></div></div>
+                      <div class="agent-lane"><span class="agent-dot"></span><div><b>Ledger subagent</b><span class="task">Records and admin UI</span></div></div>
+                      <div class="agent-lane"><span class="agent-dot"></span><div><b>Bot subagent</b><span class="task">Telegram commands and alerts</span></div></div>
+                    </div>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"></div>
+                  <div class="flow-step" style="--i:3">
+                    <span class="flow-step-tag">04 &middot; Verify</span>
+                    <strong>Reconcile and reply</strong>
+                    <p>Match entries against the bank feed; test bot replies.</p>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"></div>
+                  <div class="flow-step" style="--i:4">
+                    <span class="flow-step-tag">05 &middot; Ship</span>
+                    <strong>Running with backups</strong>
+                    <p>On the VPS with admin login and regular backups.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="team-item">
+          <button class="team-toggle" type="button" aria-expanded="false" aria-controls="team-panel-5">
+            <span class="team-num">05</span>
+            <span class="team-name">Hermes VPS automation</span>
+            <span class="team-meta">Always-on ops &middot; Agents</span>
+            <span class="team-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="team-panel" id="team-panel-5">
+            <div class="team-panel-inner">
+              <div class="team-panel-content">
+                <p class="team-summary">The always-on side: scheduled jobs, monitors and alerts feeding back to my phone. The stack stays documented while it runs.</p>
+                <div class="team-chips">
+                  <span class="team-chip"><b>1</b>lead</span>
+                  <span class="team-chip"><b>3</b>parallel builders</span>
+                  <span class="team-chip"><b>1</b>reviewer</span>
+                  <span class="team-chip"><b>1</b>ops</span>
+                </div>
+                <div class="flow">
+                  <div class="flow-step" style="--i:0">
+                    <span class="flow-step-tag">01 &middot; Brief</span>
+                    <strong>What must never sleep</strong>
+                    <p>Which jobs run 24/7, and where alerts should land.</p>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"></div>
+                  <div class="flow-step" style="--i:1">
+                    <span class="flow-step-tag">02 &middot; Plan</span>
+                    <strong>Service map</strong>
+                    <p>Services, schedule, alert routes and fail-safes.</p>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"></div>
+                  <div class="flow-step build" style="--i:2">
+                    <span class="flow-step-tag">03 &middot; Parallel build</span>
+                    <strong>Three subagents, one plan</strong>
+                    <div class="agent-lanes">
+                      <div class="agent-lane"><span class="agent-dot"></span><div><b>Scheduler subagent</b><span class="task">Cron jobs and gates</span></div></div>
+                      <div class="agent-lane"><span class="agent-dot"></span><div><b>Monitor subagent</b><span class="task">Health checks and alerts</span></div></div>
+                      <div class="agent-lane"><span class="agent-dot"></span><div><b>Docs subagent</b><span class="task">Runbooks and handoff notes</span></div></div>
+                    </div>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"></div>
+                  <div class="flow-step" style="--i:3">
+                    <span class="flow-step-tag">04 &middot; Verify</span>
+                    <strong>Fire test jobs</strong>
+                    <p>Confirm alerts arrive and logs are clean.</p>
+                  </div>
+                  <div class="flow-connector" aria-hidden="true"></div>
+                  <div class="flow-step" style="--i:4">
+                    <span class="flow-step-tag">05 &middot; Ship</span>
+                    <strong>Run and review</strong>
+                    <p>Always on; I review output and patch as it goes.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
     <p class="ai-note reveal">Want this set up for your own workflow? <a href="#contact">Get in touch</a>.</p>
   </div>
 </section>
@@ -1283,6 +1640,30 @@
       }
     }
     tick();
+  })();
+
+  // ================================
+  // Agent teams accordion
+  // ================================
+  (function() {
+    const items = document.querySelectorAll('.team-item');
+    if (!items.length) return;
+    items.forEach(item => {
+      const toggle = item.querySelector('.team-toggle');
+      if (!toggle) return;
+      toggle.addEventListener('click', () => {
+        const wasOpen = item.classList.contains('open');
+        items.forEach(other => {
+          other.classList.remove('open');
+          const otherToggle = other.querySelector('.team-toggle');
+          if (otherToggle) otherToggle.setAttribute('aria-expanded', 'false');
+        });
+        if (!wasOpen) {
+          item.classList.add('open');
+          toggle.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
   })();
 
   document.getElementById('year').textContent = new Date().getFullYear();
