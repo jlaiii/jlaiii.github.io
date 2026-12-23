@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="intro-pending">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -299,6 +299,50 @@
     .reveal { opacity: 0; transform: translateY(24px) scale(0.96); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
     .reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
 
+    /* Intro loader */
+    html.intro-pending, html.intro-pending body { overflow: hidden; }
+    .intro {
+      position: fixed; inset: 0; z-index: 300;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(ellipse at 50% 42%, rgba(59,130,246,0.10), transparent 62%), #050505;
+      will-change: transform;
+    }
+    .intro::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(96,165,250,0.55), transparent); }
+    .intro-inner { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 0 24px; }
+    .intro-mark { font-size: clamp(2.6rem, 8vw, 4.2rem); font-weight: 900; letter-spacing: -0.05em; color: var(--text); line-height: 1; animation: introMark 0.7s cubic-bezier(0.16,1,0.3,1) both; }
+    .intro-mark span { color: var(--accent); }
+    .intro-name { font-size: 0.66rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-3); text-align: center; animation: introName 0.6s ease 0.18s both; }
+    .intro-bar { width: 150px; height: 2px; border-radius: 2px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .intro-bar span { display: block; height: 100%; width: 100%; transform-origin: left center; background: linear-gradient(90deg, var(--accent), var(--accent-2)); animation: introBar 0.9s cubic-bezier(0.65,0,0.35,1) both; }
+    .intro.is-leaving { animation: introLift 0.65s cubic-bezier(0.76,0,0.24,1) forwards; pointer-events: none; }
+    .intro.is-leaving .intro-inner { animation: introInnerOut 0.28s ease forwards; }
+    @keyframes introMark { from { opacity: 0; transform: translateY(14px) scale(0.96); letter-spacing: 0.04em; } to { opacity: 1; transform: none; } }
+    @keyframes introName { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes introBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes introLift { from { transform: translateY(0); } to { transform: translateY(-100%); } }
+    @keyframes introInnerOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-14px); } }
+
+    /* Hero cascade after the intro lifts (top to bottom) */
+    html.intro-pending .hero .avatar,
+    html.intro-pending .hero-content > *,
+    html.intro-pending .hero .stats-strip,
+    html.intro-pending .hero .contrib-graph-wrap { opacity: 0; transform: translateY(18px); }
+    html.intro-done .hero .avatar,
+    html.intro-done .hero-content > *,
+    html.intro-done .hero .stats-strip,
+    html.intro-done .hero .contrib-graph-wrap { animation: heroRise 0.55s cubic-bezier(0.16,1,0.3,1) both; }
+    html.intro-done .hero .avatar { animation-delay: 0.30s; }
+    html.intro-done .hero-content h1 { animation-delay: 0.36s; }
+    html.intro-done .hero-content .typing-wrapper { animation-delay: 0.42s; }
+    html.intro-done .hero-content .meta { animation-delay: 0.48s; }
+    html.intro-done .hero-content .hero-bio { animation-delay: 0.54s; }
+    html.intro-done .hero-content .hero-actions { animation-delay: 0.60s; }
+    html.intro-done .hero .stats-strip { animation-delay: 0.68s; }
+    html.intro-done .hero .contrib-graph-wrap { animation-delay: 0.78s; }
+    html.intro-done nav { animation: navDrop 0.6s cubic-bezier(0.16,1,0.3,1) both; animation-delay: 0.28s; }
+    @keyframes heroRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes navDrop { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+
     /* Scroll Progress Bar */
     .scroll-progress {
       position: fixed; top: 0; left: 0; height: 2px; width: 0%;
@@ -370,6 +414,16 @@
       .team-item.open .flow-step { animation: none; }
       .team-item.open .flow-connector::after { animation: none; }
       .agent-dot { animation: none; }
+      .intro { display: none !important; }
+      html.intro-pending .hero .avatar,
+      html.intro-pending .hero-content > *,
+      html.intro-pending .hero .stats-strip,
+      html.intro-pending .hero .contrib-graph-wrap { opacity: 1; transform: none; }
+      html.intro-done .hero .avatar,
+      html.intro-done .hero-content > *,
+      html.intro-done .hero .stats-strip,
+      html.intro-done .hero .contrib-graph-wrap,
+      html.intro-done nav { animation: none; }
     }
 
     /* Availability pulse */
@@ -408,8 +462,67 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
+  <noscript>
+    <style>
+      #intro { display: none !important; }
+      html.intro-pending .hero .avatar,
+      html.intro-pending .hero-content > *,
+      html.intro-pending .hero .stats-strip,
+      html.intro-pending .hero .contrib-graph-wrap { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
 </head>
 <body>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-inner">
+    <div class="intro-mark">JL<span>3</span></div>
+    <div class="intro-name">Jose (Jay) Luis Alvarez III</div>
+    <div class="intro-bar"><span></span></div>
+  </div>
+</div>
+<script>
+  // Intro loader: show the curtain briefly, lift it, then let the hero cascade in.
+  (function () {
+    var root = document.documentElement;
+    var intro = document.getElementById('intro');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hasHash = location.hash && location.hash.length > 1;
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+    function finish() {
+      root.classList.remove('intro-pending');
+      root.classList.add('intro-done');
+      window.__introDone = true;
+      window.dispatchEvent(new Event('intro:done'));
+      if (window.__lenis && window.__lenis.start) window.__lenis.start();
+    }
+
+    if (!intro || reduce || hasHash) {
+      if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
+      finish();
+      return;
+    }
+
+    window.scrollTo(0, 0);
+    var lifted = false;
+    function lift() {
+      if (lifted) return;
+      lifted = true;
+      intro.classList.add('is-leaving');
+      finish();
+      setTimeout(function () { if (intro && intro.parentNode) intro.parentNode.removeChild(intro); }, 750);
+    }
+    var startedAt = performance.now();
+    var MIN_SHOW = 900;
+    function onReady() {
+      setTimeout(lift, Math.max(0, MIN_SHOW - (performance.now() - startedAt)));
+    }
+    if (document.readyState === 'complete') onReady();
+    else window.addEventListener('load', onReady, { once: true });
+    setTimeout(lift, 2200); // hard cap if a slow asset stalls load
+  })();
+</script>
 
 <canvas id="bgCanvas"></canvas>
 
@@ -1130,6 +1243,8 @@
   // Lenis Smooth Scroll
   // ================================
   const lenis = new Lenis({ duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+  window.__lenis = lenis;
+  if (document.documentElement.classList.contains('intro-pending')) lenis.stop();
   function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
   requestAnimationFrame(raf);
   lenis.on('scroll', (e) => {
@@ -1639,7 +1754,14 @@
         setTimeout(tick, typeSpeed);
       }
     }
-    tick();
+    let typingStarted = false;
+    function startTyping() {
+      if (typingStarted) return;
+      typingStarted = true;
+      setTimeout(tick, 350);
+    }
+    if (window.__introDone) startTyping();
+    else window.addEventListener('intro:done', startTyping, { once: true });
   })();
 
   // ================================
